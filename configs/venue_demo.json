@@ -1,0 +1,312 @@
+{
+  "venue_id": "demo_venue",
+  "design_density_pm2": 1.08,
+  "cameras": [
+    {
+      "id": "camA",
+      "source": "mot20-05",
+      "frame_size": [1654, 1080],
+      "step_seconds": 1.0
+    }
+  ],
+  "zones": [
+    {
+      "id": "z1",
+      "name": "West Gate Hall",
+      "camera_id": "camA",
+      "polygon_px": [[0, 0], [551, 0], [551, 540], [0, 540]],
+      "area_m2": 80.0,
+      "map_polygon": [[0, 0], [30, 0], [30, 25], [0, 25]]
+    },
+    {
+      "id": "z2",
+      "name": "Central Concourse",
+      "camera_id": "camA",
+      "polygon_px": [[551, 0], [1102, 0], [1102, 540], [551, 540]],
+      "area_m2": 120.0,
+      "map_polygon": [[30, 0], [70, 0], [70, 25], [30, 25]]
+    },
+    {
+      "id": "z3",
+      "name": "East Arcade",
+      "camera_id": "camA",
+      "polygon_px": [[1102, 0], [1654, 0], [1654, 540], [1102, 540]],
+      "area_m2": 90.0,
+      "map_polygon": [[70, 0], [100, 0], [100, 25], [70, 25]]
+    },
+    {
+      "id": "z4",
+      "name": "South Atrium",
+      "camera_id": "camA",
+      "polygon_px": [[0, 540], [551, 540], [551, 1080], [0, 1080]],
+      "area_m2": 100.0,
+      "map_polygon": [[0, 25], [35, 25], [35, 50], [0, 50]]
+    },
+    {
+      "id": "z5",
+      "name": "Main Plaza",
+      "camera_id": "camA",
+      "polygon_px": [[551, 540], [1102, 540], [1102, 1080], [551, 1080]],
+      "area_m2": 140.0,
+      "map_polygon": [[35, 25], [70, 25], [70, 50], [35, 50]]
+    },
+    {
+      "id": "z6",
+      "name": "Platform Approach",
+      "camera_id": "camA",
+      "polygon_px": [[1102, 540], [1654, 540], [1654, 1080], [1102, 1080]],
+      "area_m2": 85.0,
+      "map_polygon": [[70, 25], [100, 25], [100, 50], [70, 50]]
+    }
+  ],
+  "nodes": [
+    {"id": "g1", "type": "gate", "label": "West Gate", "x": 0, "y": 12},
+    {"id": "g2", "type": "gate", "label": "South Gate", "x": 18, "y": 50},
+    {"id": "g3", "type": "gate", "label": "East Gate", "x": 100, "y": 12},
+    {"id": "j1", "type": "junction", "label": "West Hall Junction", "x": 20, "y": 12},
+    {"id": "j2", "type": "junction", "label": "Central Concourse West", "x": 40, "y": 12},
+    {"id": "j3", "type": "junction", "label": "Central Concourse East", "x": 65, "y": 12},
+    {"id": "j4", "type": "junction", "label": "South Atrium Junction", "x": 20, "y": 38},
+    {"id": "j5", "type": "junction", "label": "Main Plaza West", "x": 45, "y": 38},
+    {"id": "j6", "type": "junction", "label": "Main Plaza East", "x": 68, "y": 38},
+    {"id": "j7", "type": "junction", "label": "East Mezzanine Junction", "x": 85, "y": 25},
+    {"id": "d1", "type": "destination", "label": "Main Arena", "x": 55, "y": 25},
+    {"id": "d2", "type": "destination", "label": "North Platform", "x": 88, "y": 45}
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "u": "g1",
+      "v": "j1",
+      "length_m": 20.0,
+      "width_m": 4.0,
+      "kind": "door",
+      "zone_id": "z1",
+      "one_way": false,
+      "access": ["public", "staff", "accessible"],
+      "closed": false,
+      "note": "West Gate entrance doors"
+    },
+    {
+      "id": "e2",
+      "u": "j1",
+      "v": "j2",
+      "length_m": 20.0,
+      "width_m": 4.5,
+      "kind": "corridor",
+      "zone_id": "z2",
+      "one_way": false,
+      "access": ["public", "staff", "accessible"],
+      "closed": false,
+      "note": ""
+    },
+    {
+      "id": "e3",
+      "u": "j2",
+      "v": "j3",
+      "length_m": 25.0,
+      "width_m": 4.5,
+      "kind": "corridor",
+      "zone_id": "z2",
+      "one_way": false,
+      "access": ["public", "staff", "accessible"],
+      "closed": false,
+      "note": ""
+    },
+    {
+      "id": "e4",
+      "u": "j3",
+      "v": "g3",
+      "length_m": 35.0,
+      "width_m": 4.0,
+      "kind": "door",
+      "zone_id": "z3",
+      "one_way": false,
+      "access": ["public", "staff", "accessible"],
+      "closed": false,
+      "note": "East Gate concourse doors"
+    },
+    {
+      "id": "e5",
+      "u": "g2",
+      "v": "j4",
+      "length_m": 12.0,
+      "width_m": 4.0,
+      "kind": "door",
+      "zone_id": "z4",
+      "one_way": false,
+      "access": ["public", "staff", "accessible"],
+      "closed": false,
+      "note": "South Gate entrance doors"
+    },
+    {
+      "id": "e6",
+      "u": "j1",
+      "v": "j4",
+      "length_m": 26.0,
+      "width_m": 3.5,
+      "kind": "corridor",
+      "zone_id": "z1",
+      "one_way": false,
+      "access": ["public", "staff", "accessible"],
+      "closed": false,
+      "note": ""
+    },
+    {
+      "id": "e7",
+      "u": "j4",
+      "v": "j5",
+      "length_m": 25.0,
+      "width_m": 4.5,
+      "kind": "corridor",
+      "zone_id": "z4",
+      "one_way": false,
+      "access": ["public", "staff", "accessible"],
+      "closed": false,
+      "note": ""
+    },
+    {
+      "id": "e8",
+      "u": "j5",
+      "v": "j6",
+      "length_m": 23.0,
+      "width_m": 4.5,
+      "kind": "corridor",
+      "zone_id": "z5",
+      "one_way": false,
+      "access": ["public", "staff", "accessible"],
+      "closed": false,
+      "note": ""
+    },
+    {
+      "id": "e9",
+      "u": "j2",
+      "v": "d1",
+      "length_m": 20.0,
+      "width_m": 3.5,
+      "kind": "corridor",
+      "zone_id": "z2",
+      "one_way": false,
+      "access": ["public", "staff", "accessible"],
+      "closed": false,
+      "note": ""
+    },
+    {
+      "id": "e10",
+      "u": "j5",
+      "v": "d1",
+      "length_m": 16.0,
+      "width_m": 4.0,
+      "kind": "corridor",
+      "zone_id": "z5",
+      "one_way": false,
+      "access": ["public", "staff", "accessible"],
+      "closed": false,
+      "note": ""
+    },
+    {
+      "id": "e11",
+      "u": "d1",
+      "v": "j3",
+      "length_m": 16.0,
+      "width_m": 3.5,
+      "kind": "corridor",
+      "zone_id": "z2",
+      "one_way": false,
+      "access": ["public", "staff", "accessible"],
+      "closed": false,
+      "note": ""
+    },
+    {
+      "id": "e12",
+      "u": "d1",
+      "v": "j6",
+      "length_m": 18.0,
+      "width_m": 3.5,
+      "kind": "corridor",
+      "zone_id": "z5",
+      "one_way": false,
+      "access": ["public", "staff", "accessible"],
+      "closed": false,
+      "note": ""
+    },
+    {
+      "id": "e13",
+      "u": "j3",
+      "v": "j7",
+      "length_m": 24.0,
+      "width_m": 3.0,
+      "kind": "stairs_up",
+      "zone_id": "z3",
+      "one_way": true,
+      "access": ["public", "staff"],
+      "closed": false,
+      "note": "One-way ascending stairs to mezzanine; not step-free"
+    },
+    {
+      "id": "e14",
+      "u": "j6",
+      "v": "j7",
+      "length_m": 22.0,
+      "width_m": 3.5,
+      "kind": "corridor",
+      "zone_id": "z6",
+      "one_way": false,
+      "access": ["public", "staff", "accessible"],
+      "closed": false,
+      "note": ""
+    },
+    {
+      "id": "e15",
+      "u": "j7",
+      "v": "d2",
+      "length_m": 20.0,
+      "width_m": 3.5,
+      "kind": "corridor",
+      "zone_id": "z6",
+      "one_way": false,
+      "access": ["public", "staff", "accessible"],
+      "closed": false,
+      "note": ""
+    },
+    {
+      "id": "e16",
+      "u": "j6",
+      "v": "d2",
+      "length_m": 21.0,
+      "width_m": 3.0,
+      "kind": "stairs_down",
+      "zone_id": "z6",
+      "one_way": false,
+      "access": ["public", "staff"],
+      "closed": false,
+      "note": "Direct stairs to platform; not step-free"
+    },
+    {
+      "id": "e17",
+      "u": "j7",
+      "v": "g3",
+      "length_m": 20.0,
+      "width_m": 2.5,
+      "kind": "corridor",
+      "zone_id": null,
+      "one_way": false,
+      "access": ["staff"],
+      "closed": false,
+      "note": "Staff-only unmonitored service corridor"
+    },
+    {
+      "id": "e18",
+      "u": "j2",
+      "v": "j5",
+      "length_m": 26.0,
+      "width_m": 4.0,
+      "kind": "corridor",
+      "zone_id": "z5",
+      "one_way": false,
+      "access": ["public", "staff", "accessible"],
+      "closed": false,
+      "note": ""
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Explainable crowd density estimation, near-term forecasting, operational risk assessment, and congestion-aware venue routing (CPU-only MVP).
 
-See [SPEC.md](SPEC.md) for the locked architecture and [AGENTS.md](AGENTS.md) for engineering rules.
+See [SPEC.md](SPEC.md) for the locked architecture.
 
 ## Setup (CPU-only, Windows PowerShell)
 

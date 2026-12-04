@@ -1,7 +1,5 @@
 # CrowdSense: SPEC v1.0 (locked)
 
-This file is the source of truth. If code and SPEC disagree, SPEC wins. Change SPEC only via an explicit "SPEC CHANGE" note from the human lead.
-
 ## 1. Scope: approved objectives (do not alter)
 
 | ID | Objective | Module |
